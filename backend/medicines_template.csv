@@ -1,0 +1,4 @@
+title,manufacturer,description,category,price,stock,availability,pack_size,composition,is_prescription,imageUrl
+Sample Product 1,,Sample catalog product,Tablets,15,50,In Stock,10 tablets,Sample composition,false,
+Sample Product 2,,Sample catalog product,Vitamins,20,40,In Stock,1 packet,Sample composition,false,
+Sample Product 3,,Sample catalog product,Other Healthcare,60,30,In Stock,100 ml,Sample composition,false,

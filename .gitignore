@@ -1,0 +1,40 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+env/
+venv/
+__pycache__/
+*.py[cod]
+
+# Database and backups
+*.sqlite3*
+*.db
+*.backup
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Local files and backups
+*.log
+.DS_Store
+*.zip
+backup*/
+*_backup*/
+
+# Development backup copies
+*.before_*
+*_backup*
+
+# Misplaced duplicate files
+backend/backend/
+frontend/backend/
+frontend/frontend/
+frontend/src/views.py
+
+# Optional product catalog exports (keep local)
+backend/MedEase_*.csv
