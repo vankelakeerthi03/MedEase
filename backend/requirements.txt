@@ -9,3 +9,4 @@ PyJWT==2.15.1
 sqlparse==0.6.1
 google-auth==2.63.3
 requests>=2.32,<3
+psycopg[binary]>=3.2,<4
