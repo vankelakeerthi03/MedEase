@@ -887,6 +887,17 @@ function App() {
     }
   }
 
+  function scrollToMedicines() {
+    const target = document.getElementById('medicines');
+    if (!target) return;
+
+    const header = document.querySelector('.header');
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
   function goHome() {
     setPage('home');
     setSelectedMedicine(null);
@@ -1101,7 +1112,7 @@ function App() {
             <button className="hero-arrow hero-prev" aria-label="Previous slide" onClick={() => setHeroSlide((heroSlide + 2) % 3)}>‹</button>
             <button className="hero-arrow hero-next" aria-label="Next slide" onClick={() => setHeroSlide((heroSlide + 1) % 3)}>›</button>
           </section>
-          <main className="container" id="medicines">
+          <main className="container">
 
             {userRole === 'pharmacy' && (
               <section className="bulk-upload-section">
@@ -1200,13 +1211,14 @@ function App() {
 
                   return (
                     <button
+                      type="button"
                       className={`category-tile ${category === item ? 'active' : ''}`}
                       key={item}
                       style={{ '--category-index': index }}
                       aria-pressed={category === item}
                       onClick={() => {
                         setCategory(item);
-                        document.getElementById('medicines')?.scrollIntoView({ behavior: 'smooth' });
+                        scrollToMedicines();
                       }}
                     >
                       <span className="category-icon">{CATEGORY_ICONS[item] || '✚'}</span>
@@ -1218,11 +1230,12 @@ function App() {
                   );
                 })}
                 <button
+                  type="button"
                   className={`category-tile all-products-tile ${category === 'All' ? 'active' : ''}`}
                   aria-pressed={category === 'All'}
                   onClick={() => {
                     setCategory('All');
-                    document.getElementById('medicines')?.scrollIntoView({ behavior: 'smooth' });
+                    scrollToMedicines();
                   }}
                 >
                   <span className="category-icon">＋</span>
@@ -1234,7 +1247,7 @@ function App() {
               </div>
             </section>
 
-            <div className="section-heading product-heading">
+            <div className="section-heading product-heading" id="medicines">
               <div>
                 <p className="section-tag">OUR COLLECTION</p>
                 <h2>Featured Medicines</h2>
